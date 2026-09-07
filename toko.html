@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Toko Kedai Kopi Nusantara menyediakan biji kopi pilihan, kopi botolan, dan alat seduh untuk dinikmati di rumah.">
+    <title>Kedai Kopi Nusantara - Toko</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style/toko.css">
+    <style>
+        .product-card {
+            cursor: pointer;
+        }
+    </style>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+
+    <meta property="og:title" content="Kedai Kopi Nusantara">
+    <meta property="og:description"
+        content="Menghadirkan kopi lokal Indonesia dengan kualitas terbaik, suasana yang nyaman, dan pelayanan ramah.">
+    <meta property="og:image" content="assets/hero_index.jpg">
+    <meta property="og:url" content="https://www.kopinusantara.com">
+    <meta property="og:type" content="website">
+</head>
+
+<body class="d-flex flex-column min-vh-100 page-transition">
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">KOPI NUSANTARA</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="edukasi.html">Edukasi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cerita.html">Cerita Kami</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="toko.html">Toko</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <button id="darkModeToggle"
+                            class="btn btn-outline-light btn-sm rounded-pill w-100 mb-2 mb-lg-0">🌙 Dark Mode</button>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <button class="btn btn-warning btn-sm rounded-pill w-100 fw-bold" type="button"
+                            data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart" aria-controls="offcanvasCart">
+                            🛒 Keranjang (<span id="cartCountNav">0</span>)
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header" data-aos="fade-in">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Toko Kedai Kopi Nusantara</h1>
+            <p class="lead">Bawa pulang biji kopi pilihan, kopi botolan, dan perlengkapan seduh favorit Anda.</p>
+        </div>
+    </header>
+
+    <section class="py-5 flex-grow-1" data-aos="fade-up">
+        <div class="container">
+            <div class="alert alert-success alert-cart" id="alertCart" role="alert">
+                Produk berhasil ditambahkan ke keranjang.
+            </div>
+
+            <div class="text-center mb-5">
+                <h2 class="section-title mb-3">Produk Pilihan Kami</h2>
+                <p class="section-subtitle">
+                    Temukan berbagai pilihan biji kopi lokal berkualitas dari daerah terbaik di Indonesia.
+                    Cocok untuk Anda yang ingin menikmati pengalaman ngopi khas Kedai Kopi Nusantara di rumah.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-3" data-aos="fade-right">
+                    <div class="category-box">
+                        <h4 class="section-title mb-3">Kategori</h4>
+                        <div class="list-group" id="categoryList">
+                            <button type="button" class="list-group-item list-group-item-action active"
+                                data-filter="all">Semua Produk</button>
+                            <button type="button" class="list-group-item list-group-item-action"
+                                data-filter="arabica">Arabica</button>
+                            <button type="button" class="list-group-item list-group-item-action"
+                                data-filter="robusta">Robusta</button>
+                            <button type="button" class="list-group-item list-group-item-action"
+                                data-filter="botol">Kopi Susu Botolan</button>
+                            <button type="button" class="list-group-item list-group-item-action" data-filter="alat">Alat
+                                Seduh</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-9" data-aos="fade-left">
+                    <div class="row bg-white p-3 rounded shadow-sm mb-4 align-items-center g-3 mx-0">
+                        <div class="col-md-4">
+                            <label for="searchToko" class="form-label fw-semibold text-secondary small">Cari
+                                Produk</label>
+                            <input type="text" id="searchToko" class="form-control"
+                                placeholder="Cari berdasarkan nama...">
+                        </div>
+                        <div class="col-md-3">
+                            <label for="sortToko" class="form-label fw-semibold text-secondary small">Urutkan
+                                Harga</label>
+                            <select id="sortToko" class="form-select">
+                                <option value="default">Rekomendasi</option>
+                                <option value="asc">Harga: Termurah - Termahal</option>
+                                <option value="desc">Harga: Termahal - Termurah</option>
+                            </select>
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label fw-semibold text-secondary small">Rentang Harga (Rp)</label>
+                            <div class="d-flex gap-2 align-items-center">
+                                <input type="number" id="minPrice" class="form-control" placeholder="Min">
+                                <span class="text-muted">-</span>
+                                <input type="number" id="maxPrice" class="form-control" placeholder="Max">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="store-summary d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
+                        <div>
+                            <h4 class="section-title mb-1">Produk Pilihan</h4>
+                            <p class="text-muted mb-0">Pilih produk favorit Anda dari kategori yang tersedia.</p>
+                        </div>
+                    </div>
+
+                    <div class="row g-4" id="productContainer">
+                        <div class="col-md-6 col-xl-4 product-item" data-category="arabica" data-price="85000">
+                            <div class="product-card h-100" data-bs-toggle="modal" data-bs-target="#productModal"
+                                data-title="Arabica Gayo - 200gr" data-price="85000" data-img="assets/gayo.png"
+                                data-desc="Karakter rasa floral, sedikit asam, dan aroma rempah yang khas dengan keasaman seimbang.">
+                                <img loading="lazy" src="assets/gayo.png" alt="Arabica Gayo">
+                                <div class="p-4 d-flex flex-column h-100">
+                                    <span class="badge-product">Arabica</span>
+                                    <h5 class="fw-bold product-title">Arabica Gayo - 200gr</h5>
+                                    <p class="text-muted">Karakter rasa floral, sedikit asam, dan aroma rempah yang
+                                        khas.</p>
+                                    <div class="mt-auto">
+                                        <p class="price-tag mb-2">Rp85.000</p>
+                                        <button type="button" class="btn btn-beli w-100">Lihat Detail</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-xl-4 product-item" data-category="arabica" data-price="90000">
+                            <div class="product-card h-100" data-bs-toggle="modal" data-bs-target="#productModal"
+                                data-title="Arabica Toraja - 200gr" data-price="90000" data-img="assets/toraja.png"
+                                data-desc="Body tebal dengan sentuhan dark chocolate yang manis alami serta aftertaste kuat dan bersih.">
+                                <img loading="lazy" src="assets/toraja.png" alt="Arabica Toraja">
+                                <div class="p-4 d-flex flex-column h-100">
+                                    <span class="badge-product">Arabica</span>
+                                    <h5 class="fw-bold product-title">Arabica Toraja - 200gr</h5>
+                                    <p class="text-muted">Body tebal dengan sentuhan dark chocolate dan aftertaste yang
+                                        kuat.</p>
+                                    <div class="mt-auto">
+                                        <p class="price-tag mb-2">Rp90.000</p>
+                                        <button type="button" class="btn btn-beli w-100">Lihat Detail</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-xl-4 product-item" data-category="robusta" data-price="60000">
+                            <div class="product-card h-100" data-bs-toggle="modal" data-bs-target="#productModal"
+                                data-title="Robusta Lampung - 250gr" data-price="60000" data-img="assets/robusta.png"
+                                data-desc="Rasa kopi yang kuat, mantap, pahit alami dengan hint nutty. Sangat cocok dinikmati langsung atau untuk racikan es kopi susu.">
+                                <img loading="lazy" src="assets/robusta.png" alt="Robusta Lampung">
+                                <div class="p-4 d-flex flex-column h-100">
+                                    <span class="badge-product">Robusta</span>
+                                    <h5 class="fw-bold product-title">Robusta Lampung - 250gr</h5>
+                                    <p class="text-muted">Rasa kuat, pahit, dan sangat cocok untuk campuran kopi susu.
+                                    </p>
+                                    <div class="mt-auto">
+                                        <p class="price-tag mb-2">Rp60.000</p>
+                                        <button type="button" class="btn btn-beli w-100">Lihat Detail</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-xl-4 product-item" data-category="botol" data-price="25000">
+                            <div class="product-card h-100" data-bs-toggle="modal" data-bs-target="#productModal"
+                                data-title="Kopi Susu Gula Aren - 250ml" data-price="25000"
+                                data-img="assets/botolan.png"
+                                data-desc="Racikan espresso segar dipadukan susu creamy dan manis legit gula aren murni. Siap minum kapan saja dalam keadaan dingin.">
+                                <img loading="lazy" src="assets/botolan.png" alt="Kopi Susu Gula Aren">
+                                <div class="p-4 d-flex flex-column h-100">
+                                    <span class="badge-product">Botolan</span>
+                                    <h5 class="fw-bold product-title">Kopi Susu Gula Aren - 250ml</h5>
+                                    <p class="text-muted">Praktis diminum kapan saja dengan rasa creamy dan manis
+                                        seimbang.</p>
+                                    <div class="mt-auto">
+                                        <p class="price-tag mb-2">Rp25.000</p>
+                                        <button type="button" class="btn btn-beli w-100">Lihat Detail</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-xl-4 product-item" data-category="alat" data-price="120000">
+                            <div class="product-card h-100" data-bs-toggle="modal" data-bs-target="#productModal"
+                                data-title="V60 Dripper Set" data-price="120000" data-img="assets/v60_set.png"
+                                data-desc="Satu set lengkap terdiri dari dripper V60 akrilik bermutu tinggi, server kaca tahan panas, serta bonus kertas filter pemula.">
+                                <img loading="lazy" src="assets/v60_set.png" alt="V60 Dripper Set">
+                                <div class="p-4 d-flex flex-column h-100">
+                                    <span class="badge-product">Alat Seduh</span>
+                                    <h5 class="fw-bold product-title">V60 Dripper Set</h5>
+                                    <p class="text-muted">Paket dripper sederhana untuk Anda yang ingin mulai manual
+                                        brew di rumah.</p>
+                                    <div class="mt-auto">
+                                        <p class="price-tag mb-2">Rp120.000</p>
+                                        <button type="button" class="btn btn-beli w-100">Lihat Detail</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-xl-4 product-item" data-category="alat" data-price="95000">
+                            <div class="product-card h-100" data-bs-toggle="modal" data-bs-target="#productModal"
+                                data-title="French Press" data-price="95000" data-img="assets/press.png"
+                                data-desc="Alat manual brew berbahan kaca borosilikat tebal dengan plunger stainless anti karat. Memaksimalkan ekstraksi minyak kopi alami.">
+                                <img loading="lazy" src="assets/press.png" alt="French Press">
+                                <div class="p-4 d-flex flex-column h-100">
+                                    <span class="badge-product">Alat Seduh</span>
+                                    <h5 class="fw-bold product-title">French Press</h5>
+                                    <p class="text-muted">Alat seduh praktis untuk menghasilkan kopi dengan body yang
+                                        tebal.</p>
+                                    <div class="mt-auto">
+                                        <p class="price-tag mb-2">Rp95.000</p>
+                                        <button type="button" class="btn btn-beli w-100">Lihat Detail</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="productModalLabel">Detail Produk</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img loading="lazy" id="modalImg" src="" alt="Produk" class="img-fluid rounded mb-3"
+                        style="max-height: 250px; width: 100%; object-fit: cover;">
+                    <h4 id="modalTitle" class="fw-bold text-dark"></h4>
+                    <p id="modalDesc" class="text-muted px-2"></p>
+                    <h5 id="modalPrice" class="fw-bold text-success mb-3"></h5>
+
+                    <div class="d-flex justify-content-center align-items-center gap-2 mb-2">
+                        <label for="modalQty" class="fw-semibold small text-secondary">Jumlah Beli:</label>
+                        <input type="number" id="modalQty" class="form-control text-center" style="width: 80px;"
+                            value="1" min="1">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-coffee w-100" id="btnAddToCart">Tambah ke Keranjang</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasCart" aria-labelledby="offcanvasCartLabel">
+        <div class="offcanvas-header bg-light border-bottom">
+            <h5 class="offcanvas-title fw-bold text-dark" id="offcanvasCartLabel">🛒 Keranjang Belanja</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column" id="cartBody">
+            <div id="cartItems" class="flex-grow-1 overflow-auto mb-3">
+                <p class="text-center text-muted mt-5">Keranjang Anda masih kosong.</p>
+            </div>
+
+            <div class="cart-footer pt-3 border-top">
+                <div class="d-flex justify-content-between mb-3">
+                    <span class="fw-bold text-dark">Total Bayar:</span>
+                    <span class="fw-bold text-success fs-5" id="cartTotal">Rp 0</span>
+                </div>
+                <button type="button" class="btn btn-success w-100 mb-2 fw-bold" id="btnCheckoutWA">Lanjut ke Pembelian
+                    (WhatsApp)</button>
+                <button type="button" class="btn btn-outline-danger w-100" id="btnClearCart">Kosongkan
+                    Keranjang</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer mt-auto">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <h5 class="fw-bold">Kedai Kopi Nusantara</h5>
+                    <p class="mb-2">
+                        Menghadirkan kopi lokal Indonesia dengan kualitas terbaik, suasana yang nyaman, dan pelayanan
+                        ramah untuk menemani setiap momen Anda.
+                    </p>
+                </div>
+
+                <div class="col-md-6 text-md-end">
+                    <h5 class="fw-bold">Ikuti Kami</h5>
+                    <p class="mb-0">
+                        <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer"
+                            class="text-white text-decoration-none">Instagram</a>
+                        <span class="mx-2">|</span>
+                        <a href="https://wa.me/6285730565400" target="_blank" rel="noopener noreferrer"
+                            class="text-white text-decoration-none">WhatsApp</a>
+                        <span class="mx-2">|</span>
+                        <a href="https://x.com/" target="_blank" rel="noopener noreferrer"
+                            class="text-white text-decoration-none">X</a>
+                    </p>
+                </div>
+            </div>
+            <hr class="my-4">
+        </div>
+    </footer>
+
+    <a href="https://wa.me/6285730565400" class="wa-float" target="_blank" rel="noopener noreferrer">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-whatsapp"
+            viewBox="0 0 16 16">
+            <path
+                d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232" />
+        </svg>
+        <span class="ms-2 fw-bold d-none d-md-inline">Pesan Sekarang</span>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script/toko.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script/kontak.js"></script>
+    <script src="script/main.js"></script>
+</body>
+
+</html>

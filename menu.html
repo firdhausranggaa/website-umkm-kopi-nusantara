@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Daftar menu Kedai Kopi Nusantara yang berisi kopi spesial, minuman non-kopi, dan camilan pendamping terbaik untuk menemani hari Anda.">
+    <title>Kedai Kopi Nusantara - Menu</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style/menu.css">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+
+    <meta property="og:title" content="Kedai Kopi Nusantara">
+    <meta property="og:description"
+        content="Menghadirkan kopi lokal Indonesia dengan kualitas terbaik, suasana yang nyaman, dan pelayanan ramah.">
+    <meta property="og:image" content="assets/hero_index.jpg">
+    <meta property="og:url" content="https://www.kopinusantara.com">
+    <meta property="og:type" content="website">
+</head>
+
+<body class="d-flex flex-column min-vh-100 page-transition">
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">KOPI NUSANTARA</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="menu.html">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="edukasi.html">Edukasi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cerita.html">Cerita Kami</a></li>
+                    <li class="nav-item"><a class="nav-link" href="toko.html">Toko</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <button id="darkModeToggle" class="btn btn-outline-light btn-sm rounded-pill w-100">🌙 Dark
+                            Mode</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header" data-aos="fade-in">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Menu Favorit Kami</h1>
+            <p class="lead">
+                Nikmati berbagai pilihan kopi spesial, minuman non-kopi, dan camilan lezat
+                yang cocok menemani aktivitas Anda.
+            </p>
+        </div>
+    </header>
+
+    <section class="py-5 flex-grow-1" data-aos="fade-up">
+        <div class="container">
+            <div class="text-center mb-3">
+                <h2 class="section-title">Pilihan Menu Kedai Kopi Nusantara</h2>
+                <p class="section-subtitle">
+                    Semua menu kami dibuat dengan bahan berkualitas dan penyajian terbaik
+                    agar setiap pelanggan mendapatkan pengalaman yang memuaskan.
+                </p>
+            </div>
+
+            <div class="row justify-content-center my-4">
+                <div class="col-md-6">
+                    <input type="text" id="searchMenu" class="form-control form-control-lg text-center shadow-sm"
+                        placeholder="🔍 Cari menu kopi, teh, atau camilan...">
+                </div>
+            </div>
+
+            <ul class="nav nav-pills justify-content-center mb-5" id="pills-tab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="pills-kopi-tab" data-bs-toggle="pill"
+                        data-bs-target="#pills-kopi" type="button" role="tab" aria-controls="pills-kopi"
+                        aria-selected="true">
+                        Kopi Spesial
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="pills-nonkopi-tab" data-bs-toggle="pill"
+                        data-bs-target="#pills-nonkopi" type="button" role="tab" aria-controls="pills-nonkopi"
+                        aria-selected="false">
+                        Non-Kopi
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="pills-camilan-tab" data-bs-toggle="pill"
+                        data-bs-target="#pills-camilan" type="button" role="tab" aria-controls="pills-camilan"
+                        aria-selected="false">
+                        Camilan
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="pills-tabContent">
+
+                <div class="tab-pane fade show active" id="pills-kopi" role="tabpanel" aria-labelledby="pills-kopi-tab">
+                    <div class="row g-4 item-menu-wrapper">
+                        <div class="col-md-4 menu-item-box" data-aos="zoom-in" data-aos-delay="100">
+                            <div class="menu-card">
+                                <img loading="lazy" src="assets/espresso.jpeg" class="w-100" alt="Espresso Nusantara">
+                                <div class="p-4 text-center">
+                                    <span class="badge-menu">Kopi Panas</span>
+                                    <h5 class="fw-bold">Espresso Nusantara</h5>
+                                    <p class="text-muted">Sajian espresso pekat dengan cream halus, menghadirkan cita
+                                        rasa kopi lokal yang autentik.</p>
+                                    <p class="price-tag mb-0">Rp9.000</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 menu-item-box" data-aos="zoom-in" data-aos-delay="200">
+                            <div class="menu-card">
+                                <img loading="lazy" src="assets/cappucino.jpg" class="w-100" alt="Classic Cappuccino">
+                                <div class="p-4 text-center">
+                                    <span class="badge-menu">Best Seller</span>
+                                    <h5 class="fw-bold">Classic Cappuccino</h5>
+                                    <p class="text-muted">Perpaduan espresso, susu steamed, dan foam lembut dengan rasa
+                                        seimbang dan creamy.</p>
+                                    <p class="price-tag mb-0">Rp14.000</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 menu-item-box" data-aos="zoom-in" data-aos-delay="300">
+                            <div class="menu-card">
+                                <img loading="lazy" src="assets/v60.jpeg" class="w-100" alt="V60 Pour Over">
+                                <div class="p-4 text-center">
+                                    <span class="badge-menu">Manual Brew</span>
+                                    <h5 class="fw-bold">V60 Pour Over</h5>
+                                    <p class="text-muted">Seduhan manual dengan teknik v60 yang menghasilkan rasa kopi
+                                        bersih dan aromatik.</p>
+                                    <p class="price-tag mb-0">Rp17.000</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 menu-item-box" data-aos="zoom-in" data-aos-delay="100">
+                            <div class="menu-card">
+                                <img loading="lazy" src="assets/kopi_susu.jpeg" class="w-100" alt="Kopi Susu Gula Aren">
+                                <div class="p-4 text-center">
+                                    <span class="badge-menu">Favorit Pelanggan</span>
+                                    <h5 class="fw-bold">Kopi Susu Gula Aren</h5>
+                                    <p class="text-muted">Perpaduan espresso, susu, dan gula aren khas Indonesia, dengan
+                                        rasa manis dan creamy.</p>
+                                    <p class="price-tag mb-0">Rp16.000</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 menu-item-box" data-aos="zoom-in" data-aos-delay="200">
+                            <div class="menu-card">
+                                <img loading="lazy" src="assets/americano.jpeg" class="w-100" alt="Americano">
+                                <div class="p-4 text-center">
+                                    <span class="badge-menu">Klasik</span>
+                                    <h5 class="fw-bold">Americano</h5>
+                                    <p class="text-muted">Espresso yang dipadukan dengan air panas yang ringan namun
+                                        tetap kaya rasa.</p>
+                                    <p class="price-tag mb-0">Rp9.000</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 menu-item-box" data-aos="zoom-in" data-aos-delay="300">
+                            <div class="menu-card">
+                                <img loading="lazy" src="assets/vanilla_latte.jpeg" class="w-100" alt="Vanilla Latte">
+                                <div class="p-4 text-center">
+                                    <span class="badge-menu">Milk Coffee</span>
+                                    <h5 class="fw-bold">Vanilla Latte</h5>
+                                    <p class="text-muted">Minuman kopi susu dengan sentuhan vanilla yang lembut, manis
+                                        dan harum.</p>
+                                    <p class="price-tag mb-0">Rp16.000</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="pills-nonkopi" role="tabpanel" aria-labelledby="pills-nonkopi-tab">
+                    <div class="row g-4 item-menu-wrapper">
+                        <div class="col-md-4 menu-item-box">
+                            <div class="menu-card">
+                                <img loading="lazy" src="assets/matcha.jpeg" class="w-100" alt="Kyoto Matcha Latte">
+                                <div class="p-4 text-center">
+                                    <span class="badge-menu">Premium Tea</span>
+                                    <h5 class="fw-bold">Kyoto Matcha Latte</h5>
+                                    <p class="text-muted">Minuman Teh hijau dengan susu segar, creamy dan menenangkan.
+                                    </p>
+                                    <p class="price-tag mb-0">Rp12.000</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 menu-item-box">
+                            <div class="menu-card">
+                                <img loading="lazy" src="assets/chocolate.jpeg" class="w-100" alt="Chocolate Signature">
+                                <div class="p-4 text-center">
+                                    <span class="badge-menu">Manis Hangat</span>
+                                    <h5 class="fw-bold">Chocolate Signature</h5>
+                                    <p class="text-muted">Minuman cokelat hangat dengan rasa manis lembut, cocok untuk
+                                        semua usia.</p>
+                                    <p class="price-tag mb-0">Rp15.000</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 menu-item-box">
+                            <div class="menu-card">
+                                <img loading="lazy" src="assets/thai_tea.jpeg" class="w-100" alt="Thai Tea">
+                                <div class="p-4 text-center">
+                                    <span class="badge-menu">Segar</span>
+                                    <h5 class="fw-bold">Thai Tea</h5>
+                                    <p class="text-muted">Minuman teh susu khas Thailand dengan rasa manis, creamy dan
+                                        menyegarkan.</p>
+                                    <p class="price-tag mb-0">Rp7.000</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="pills-camilan" role="tabpanel" aria-labelledby="pills-camilan-tab">
+                    <div class="row g-4 item-menu-wrapper">
+                        <div class="col-md-4 menu-item-box">
+                            <div class="menu-card">
+                                <img loading="lazy" src="assets/croissant.jpg" class="w-100" alt="Butter Croissant">
+                                <div class="p-4 text-center">
+                                    <span class="badge-menu">Pastry</span>
+                                    <h5 class="fw-bold">Butter Croissant</h5>
+                                    <p class="text-muted">Pastry renyah di luar dan lembut di dalam, dan cocok untuk
+                                        teman ngopi santai.</p>
+                                    <p class="price-tag mb-0">Rp12.000</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 menu-item-box">
+                            <div class="menu-card">
+                                <img loading="lazy" src="assets/french_fries.jpeg" class="w-100" alt="French Fries">
+                                <div class="p-4 text-center">
+                                    <span class="badge-menu">Snack</span>
+                                    <h5 class="fw-bold">French Fries</h5>
+                                    <p class="text-muted">Kentang goreng crispy dengan taburan bumbu gurih, cocok untuk
+                                        sharing.</p>
+                                    <p class="price-tag mb-0">Rp13.000</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 menu-item-box">
+                            <div class="menu-card">
+                                <img loading="lazy" src="assets/roti_bakar.jpeg" class="w-100"
+                                    alt="Roti Bakar Cokelat Keju">
+                                <div class="p-4 text-center">
+                                    <span class="badge-menu">Ringan</span>
+                                    <h5 class="fw-bold">Roti Bakar Cokelat Keju</h5>
+                                    <p class="text-muted">Roti bakar dengan topping coklat dan keju yang manis gurih
+                                        disukai banyak pelanggan.</p>
+                                    <p class="price-tag mb-0">Rp14.000</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-5" data-aos="fade-up">
+                <div class="cta-box p-4 p-md-5 text-center">
+                    <h2 class="section-title mb-3">Ingin Memesan Menu Favorit Anda?</h2>
+                    <p class="text-muted mb-4">
+                        Kunjungi halaman toko atau hubungi kami langsung
+                        untuk pemesanan dan informasi lebih lanjut.
+                    </p>
+                    <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+                        <a href="toko.html" class="btn btn-coffee btn-lg px-4">Kunjungi Toko</a>
+                        <a href="kontak.html" class="btn btn-outline-coffee btn-lg px-4">Hubungi Kami</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer mt-auto">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <h5 class="fw-bold">Kedai Kopi Nusantara</h5>
+                    <p class="mb-2">
+                        Menghadirkan kopi lokal Indonesia dengan kualitas terbaik, suasana yang nyaman, dan pelayanan
+                        ramah untuk menemani setiap momen Anda.
+                    </p>
+                </div>
+
+                <div class="col-md-6 text-md-end">
+                    <h5 class="fw-bold">Ikuti Kami</h5>
+                    <p class="mb-0">
+                        <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer"
+                            class="text-white text-decoration-none">Instagram</a>
+                        <span class="mx-2">|</span>
+                        <a href="https://wa.me/6285730565400" target="_blank" rel="noopener noreferrer"
+                            class="text-white text-decoration-none">WhatsApp</a>
+                        <span class="mx-2">|</span>
+                        <a href="https://x.com/" target="_blank" rel="noopener noreferrer"
+                            class="text-white text-decoration-none">X</a>
+                    </p>
+                </div>
+            </div>
+            <hr class="my-4">
+        </div>
+    </footer>
+
+    <a href="https://wa.me/6285730565400" class="wa-float" target="_blank" rel="noopener noreferrer">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-whatsapp"
+            viewBox="0 0 16 16">
+            <path
+                d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232" />
+        </svg>
+        <span class="ms-2 fw-bold d-none d-md-inline">Pesan Sekarang</span>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script/menu.js"></script>
+    <script src="script/main.js"></script>
+</body>
+
+</html>
